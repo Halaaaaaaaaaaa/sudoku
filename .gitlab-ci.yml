@@ -1,0 +1,4 @@
+include:
+  - project: 'sehyun.kim/sbom-ci-templates'
+    ref: v1.2.0
+    file: '/language-specific/sbom-python.yml'

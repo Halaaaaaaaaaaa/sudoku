@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sudoku</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+    <main class="app">
+        <header class="header">
+            <h1>스도쿠</h1>
+            <p class="subtitle">빈 칸을 채워 각 행, 열, 박스에 모든 기호가 한 번씩 들어가게 하세요.</p>
+            <div class="timer" id="timer" aria-live="polite">00:00</div>
+        </header>
+
+        <section class="controls">
+            <label for="size">크기</label>
+            <select id="size">
+                <option value="9">9 x 9</option>
+                <option value="16">16 x 16</option>
+            </select>
+            <label for="difficulty">난이도</label>
+            <select id="difficulty">
+                <option value="easy">Easy</option>
+                <option value="medium">Medium</option>
+                <option value="hard">Hard</option>
+            </select>
+            <button id="btn-new" type="button">새 퍼즐</button>
+            <button id="btn-solve" type="button" class="secondary">정답 보기</button>
+        </section>
+
+        <section class="board-wrapper">
+            <div id="board" class="board size-9" aria-label="스도쿠 보드"></div>
+        </section>
+
+        <section class="numpad" id="numpad" aria-label="숫자 입력 패드"></section>
+
+        <p class="hint" id="hint">숫자 입력: 키보드 1~9 또는 아래 버튼 / 지우기: Backspace · Delete · 0</p>
+
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/sudoku.js') }}"></script>
+</body>
+</html>

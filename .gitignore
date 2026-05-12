@@ -21,3 +21,5 @@ htmlcov/
 # Flask
 instance/
 .flaskenv
+
+.gitlab-ci.yml

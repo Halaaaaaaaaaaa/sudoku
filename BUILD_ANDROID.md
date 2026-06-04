@@ -13,9 +13,14 @@
 | **Android SDK** | APK 빌드 (android-34, build-tools 34) | `%LOCALAPPDATA%\Android\Sdk` 에 cmdline-tools로 설치됨 ✔ |
 
 > ⚠️ 이 PC의 기본 자바는 **JDK 25**라 Gradle 8.2.1과 호환되지 않는다.
-> 그래서 `android/gradle.properties` 에 `org.gradle.java.home` 으로 JDK 17 을 고정해 두었다.
-> SDK 위치는 `android/local.properties` 의 `sdk.dir` 로 지정돼 있다.
-> 이 두 파일 덕분에 환경변수 설정 없이 `npm run build:apk` 만으로 빌드된다.
+> 그래서 JDK 17 경로를 **사용자 전역 Gradle 설정** `~/.gradle/gradle.properties`(=`%USERPROFILE%\.gradle\gradle.properties`) 에
+> `org.gradle.java.home=C:/Users/TI2_User/.jdks/jbr-17.0.11` 로 지정해 둔다.
+> (PC마다 경로가 다르고 민감하므로 리포의 `android/gradle.properties` 에는 넣지 않는다.)
+> SDK 위치는 `android/local.properties` 의 `sdk.dir` 로 지정돼 있다(이 파일은 커밋 안 됨).
+> 이 설정들 덕분에 환경변수 없이 `npm run build:apk` 만으로 빌드된다.
+>
+> **다른 PC에서 처음 빌드할 때**는 위 전역 `gradle.properties` 에 본인 JDK 17 경로를,
+> `android/local.properties` 에 본인 SDK 경로(`sdk.dir`)를 적어주면 된다.
 
 ### Android Studio 없이 SDK만 설치한 방법 (참고/재현용)
 

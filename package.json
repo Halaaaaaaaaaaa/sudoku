@@ -1,0 +1,19 @@
+{
+  "name": "sudoku-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "웹 스도쿠를 Capacitor로 안드로이드 APK로 패키징",
+  "scripts": {
+    "build:www": "node build-www.js",
+    "sync": "npm run build:www && cap sync",
+    "open:android": "cap open android",
+    "build:apk": "npm run build:www && cap sync && cd android && gradlew.bat assembleDebug"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/core": "^6.2.0"
+  }
+}

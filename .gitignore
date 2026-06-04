@@ -22,4 +22,10 @@ htmlcov/
 instance/
 .flaskenv
 
+# Node / Capacitor
+node_modules/
+www/
+# android/ 네이티브 프로젝트는 cap add android 로 생성됨.
+# 키스토어/서명 설정을 보관하려면 커밋해도 되고, 재생성 가능하면 무시해도 됨.
+
 .gitlab-ci.yml

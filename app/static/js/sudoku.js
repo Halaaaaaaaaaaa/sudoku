@@ -241,15 +241,10 @@
     async function loadNewPuzzle() {
         setStatus("새 퍼즐을 생성 중...");
         try {
-            const res = await fetch("/api/new", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    difficulty: difficultyEl.value,
-                    size: parseInt(sizeEl.value, 10),
-                }),
+            const data = await SudokuApi.newPuzzle({
+                difficulty: difficultyEl.value,
+                size: parseInt(sizeEl.value, 10),
             });
-            const data = await res.json();
             puzzle = data.puzzle;
             solution = data.solution;
             size = data.size;
@@ -267,12 +262,7 @@
 
     async function checkBoard() {
         try {
-            const res = await fetch("/api/check", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ board: current }),
-            });
-            const data = await res.json();
+            const data = await SudokuApi.checkBoard(current);
             if (data.complete) {
                 finishTimer();
                 setStatus(`🎉 정답입니다! 걸린 시간 ${timerEl.textContent}`, "success");
